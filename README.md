@@ -45,3 +45,4 @@ This is the source code for the Blaze Suits single-page website. It features a p
 *   Click "Add to Cart" on products.
 *   Open the Cart (top right icon) and click "Checkout via WhatsApp" to test the message generation.
 "# blaze" 
+"# blaze" 

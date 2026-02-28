@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Suit Builder | Blaze Suits</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Specific Styles for Builder - to be moved to style.css later if needed */
+        .builder-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .builder-steps {
+            display: flex;
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+        }
+
+        .builder-step {
+            flex: 1;
+            text-align: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            color: #aaa;
+            transition: 0.3s;
+        }
+
+        .builder-step.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+            background: #fff;
+        }
+
+        .step-content {
+            display: none;
+            padding: 3rem;
+            animation: fadeIn 0.5s;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .option-card:hover,
+        .option-card.selected {
+            border-color: #d4af37;
+            background: #fffdf5;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .option-img {
+            height: 120px;
+            background: #ddd;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .option-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            border-top: 1px solid #eee;
+            padding-top: 2rem;
+        }
+
+        /* Measurement Form */
+        .measure-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .measure-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .measure-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration:none;">
+                    <h2>BLAZE<span>SUITS</span></h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="custom-suits.html" class="nav-link active">Custom Suits</a></li>
+                <li class="nav-item"><a href="wedding-packages.html" class="nav-link">Weddings</a></li>
+                <li class="nav-item"><a href="corporate-wear.html" class="nav-link">Corporate</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header" style="height: 40vh;">
+        <div class="header-overlay"></div>
+        <div class="header-content fade-up">
+            <h1>Design Your Masterpiece</h1>
+            <p>Bespoke Tailoring Configurator</p>
+        </div>
+    </header>
+
+    <section class="section-padding alt-bg">
+        <div class="container">
+            <div class="builder-container fade-up" id="suit-builder">
+                <div class="builder-steps">
+                    <div class="builder-step active" data-step="1">1. Fabric</div>
+                    <div class="builder-step" data-step="2">2. Style</div>
+                    <div class="builder-step" data-step="3">3. Measurements</div>
+                    <div class="builder-step" data-step="4">4. Review</div>
+                </div>
+
+                <!-- Step 1: Fabric -->
+                <div class="step-content active" id="step-1">
+                    <h3 style="margin-bottom:1.5rem;">Choose Your Fabric</h3>
+                    <div class="options-grid">
+                        <div class="option-card" onclick="selectOption(this, 'fabric', 'Italian Wool Navy')">
+                            <div class="option-img"><img src="images/suit2.jpg" alt="Navy"></div>
+                            <h4>Italian Wool Navy</h4>
+                            <p>Classic & Versatile</p>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'fabric', 'Charcoal Grey')">
+                            <div class="option-img"><img src="images/suit.jpg" alt="Grey"></div>
+                            <h4>Charcoal Grey</h4>
+                            <p>Modern Professional</p>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'fabric', 'Midnight Black')">
+                            <div class="option-img"><img src="images/nasser and the suit.jpg" alt="Black"></div>
+                            <h4>Midnight Black</h4>
+                            <p>Formal Elegance</p>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'fabric', 'Royal Blue Check')">
+                            <div class="option-img"><img src="images/suit 1.jpg" alt="Blue Check"></div>
+                            <h4>Royal Blue Check</h4>
+                            <p>Bold & Stylish</p>
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-secondary" disabled>Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(2)">Next: Style</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Style -->
+                <div class="step-content" id="step-2">
+                    <h3 style="margin-bottom:1.5rem;">Customize Style Details</h3>
+
+                    <h4 style="margin:1rem 0;">Lapel Type</h4>
+                    <div class="options-grid">
+                        <div class="option-card" onclick="selectOption(this, 'lapel', 'Notch Lapel')">
+                            <div class="option-img" style="height:80px; background:#eee;"></div>
+                            <h4>Notch Lapel</h4>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'lapel', 'Peak Lapel')">
+                            <div class="option-img" style="height:80px; background:#eee;"></div>
+                            <h4>Peak Lapel</h4>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'lapel', 'Shawl Collar')">
+                            <div class="option-img" style="height:80px; background:#eee;"></div>
+                            <h4>Shawl Collar</h4>
+                        </div>
+                    </div>
+
+                    <h4 style="margin:1rem 0;">Buttons</h4>
+                    <div class="options-grid">
+                        <div class="option-card" onclick="selectOption(this, 'buttons', '1 Button')">
+                            <h4>One Button</h4>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'buttons', '2 Buttons')">
+                            <h4>Two Buttons</h4>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'buttons', 'Double Breasted')">
+                            <h4>Double Breasted</h4>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="btn btn-secondary" onclick="nextStep(1)">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(3)">Next: Measurements</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Measurements -->
+                <div class="step-content" id="step-3">
+                    <h3 style="margin-bottom:1.5rem;">Enter Your Measurements (cm)</h3>
+                    <p style="margin-bottom:2rem; color:#666;">Don't worry if you're not exact. We will verify
+                        everything during your consultation.</p>
+                    <div class="measure-grid">
+                        <div class="measure-group">
+                            <label>Chest</label>
+                            <input type="number" id="m-chest" placeholder="e.g. 100">
+                        </div>
+                        <div class="measure-group">
+                            <label>Waist</label>
+                            <input type="number" id="m-waist" placeholder="e.g. 85">
+                        </div>
+                        <div class="measure-group">
+                            <label>Shoulder Width</label>
+                            <input type="number" id="m-shoulder" placeholder="e.g. 45">
+                        </div>
+                        <div class="measure-group">
+                            <label>Sleeve Length</label>
+                            <input type="number" id="m-sleeve" placeholder="e.g. 62">
+                        </div>
+                        <div class="measure-group">
+                            <label>Jacket Length</label>
+                            <input type="number" id="m-jacket" placeholder="e.g. 75">
+                        </div>
+                        <div class="measure-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="m-height" placeholder="e.g. 180">
+                        </div>
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-secondary" onclick="nextStep(2)">Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(4)">Next: Review</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review -->
+                <div class="step-content" id="step-4">
+                    <h3 style="margin-bottom:1.5rem;">Review Your Design</h3>
+                    <div style="background:#f9f9f9; padding:2rem; border-radius:10px; margin-bottom:2rem;">
+                        <ul style="list-style:none; line-height:2;">
+                            <li><strong>Fabric:</strong> <span id="summary-fabric">Not selected</span></li>
+                            <li><strong>Lapel:</strong> <span id="summary-lapel">Not selected</span></li>
+                            <li><strong>Buttons:</strong> <span id="summary-buttons">Not selected</span></li>
+                            <li><strong>Measurements Provided:</strong> <span id="summary-measure">No</span></li>
+                        </ul>
+                    </div>
+                    <p>Ready to bring this to life? Click below to send your design directly to our tailors via
+                        WhatsApp.</p>
+                    <div class="controls">
+                        <button class="btn btn-secondary" onclick="nextStep(3)">Back</button>
+                        <button class="btn btn-primary" onclick="submitDesign()">Book via WhatsApp</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>BLAZE<span>SUITS</span></h2>
+                </div>
+                <!-- ... reused footer ... -->
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Blaze Suits. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Inline script for builder logic prototype (will be moved to script.js ideally, but okay here for now)
+        let design = {
+            fabric: 'Italian Wool Navy', // Default
+            lapel: 'Notch Lapel',
+            buttons: '2 Buttons'
+        };
+
+        function selectOption(element, category, value) {
+            // Remove active class from siblings
+            let siblings = element.parentNode.children;
+            for (let sib of siblings) {
+                sib.classList.remove('selected');
+            }
+            // Add to clicked
+            element.classList.add('selected');
+            // Update data
+            design[category] = value;
+            console.log(design);
+        }
+
+        function nextStep(step) {
+            // Hide all
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.builder-step').forEach(el => el.classList.remove('active'));
+
+            // Show new
+            document.getElementById('step-' + step).classList.add('active');
+            document.querySelector(`.builder-step[data-step="${step}"]`).classList.add('active');
+
+            if (step === 4) updateSummary();
+        }
+
+        function updateSummary() {
+            document.getElementById('summary-fabric').textContent = design.fabric;
+            document.getElementById('summary-lapel').textContent = design.lapel;
+            document.getElementById('summary-buttons').textContent = design.buttons;
+
+            let mInputs = document.querySelectorAll('.measure-grid input');
+            let hasMeasure = Array.from(mInputs).some(i => i.value !== "");
+            document.getElementById('summary-measure').textContent = hasMeasure ? "Yes" : "No";
+        }
+
+        function submitDesign() {
+            let msg = `Hello Blaze Suits, I have designed a suit:%0A- Fabric: ${design.fabric}%0A- Lapel: ${design.lapel}%0A- Buttons: ${design.buttons}`;
+            window.open(`https://wa.me/256700000000?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+
+</html>
